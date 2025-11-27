@@ -1,0 +1,57 @@
+{% extends 'app.html' %}
+{% load static %}
+
+{% block 'title' %}
+supprimer abonnement
+{% endblock %}
+
+
+{% block 'hero' %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Abonnements</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'apprenants' %}">Liste des Abonnements</a></li>
+                        <li class="breadcrumb-item active">Supprimer l'abonnement {{apprenant}}</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    {% endblock %}
+
+    {% block 'content' %}
+    <section class="content">
+        <div class="container-fluid">
+            <!-- Small boxes (Stat box) -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Supprimer l'abonnement' : {{apprenant}}</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>Êtes-vous sûr de vouloir supprimer l'abonnement "{{ apprenant }}" ?</p>
+                            <form method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success">Confirmer</button>
+                                <a href="{% url 'apprenants' %}" class="btn btn-danger">Annuler</a>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- /.card -->
+                </div>
+            </div>
+        </div>
+
+    </section>
+    {% endblock %}

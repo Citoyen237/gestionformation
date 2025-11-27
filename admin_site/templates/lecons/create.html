@@ -1,0 +1,97 @@
+{% extends 'app.html' %}
+
+{% block 'title' %}
+Cours
+{% endblock %}
+
+{% load static %}
+{% block 'hero' %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Cours</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Acceuil</a></li>
+                        <li class="breadcrumb-item">Cours</li>
+                        <li class="breadcrumb-item active">Ajouter un cours</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    {% endblock %}
+
+
+    {% block 'content' %}
+    <div class="container-fluid">
+        <!-- Main row -->
+        <div class="row">
+            <!-- Left col -->
+            <div class="col-md-12">
+                <!-- TABLE: LATEST ORDERS -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3>Ajouter un cours</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>{{ form.formation.label }}</label>
+                                {{ form.formation }}
+                                {% if form.formation.errors %}
+                                <br><span style="color:red;">{{ form.formation.errors }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label>{{ form.titre.label }}</label>
+                                {{ form.titre }}
+                                {% if form.titre.errors %}
+                                <br><span style="color:red;">{{ form.titre.errors }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label>{{ form.file.label }}</label>
+                                {{ form.file }}
+                                {% if form.file.errors %}
+                                <br><span style="color:red;">{{ form.file.errors }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label>{{ form.description.label }}</label><br>
+                                {{ form.description }}
+                                {% if form.description.errors %}
+                                <br><span style="color:red;">{{ form.description.errors }}</span>
+                                {% endif %}
+                            </div>
+                            <!-- /.card-body -->
+
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.card -->
+            <!-- /.card -->
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div><!--/. container-fluid -->
+    {% endblock %}

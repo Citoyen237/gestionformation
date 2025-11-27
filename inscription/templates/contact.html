@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% block 'title' %}
+contact
+{% endblock %}
+{% load static %}
+{% block 'hero' %}
+<section id="hero" class="hero section dark-background text-gray-800">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 " data-aos="fade-up" data-aos-delay="100">
+                <h2><span>Contact</h2>
+                <p> Contactez-nous pour en savoir plus sur nos services et comment nous pouvons vous aider à améliorer
+                    votre chaîne d’approvisionnement.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block 'content' %}
+<div class="breadcrumb-section">
+    <div class="container">
+        <span><a href="#">Accueil</a> / Contact</span>
+    </div>
+</div>
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+    <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+            <div class="col-md-2"></div>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-lg-5">
+                <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-geo-alt flex-shrink-0"></i>
+                    <div>
+                        <h3>Emplacement:</h3>
+                        <p>BP: 10123, Douala - Cameroun<br>
+                            NU: RC/DLA/2020/B/1114<br>
+                            LIEU D’EXERCICE: LOGBO BANA, EN FACE DE L’ÉCOLE PUBLIQUE DE BONI OBODI</p>
+                    </div>
+                </div><!-- End Info Item -->
+
+                <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                    <i class="bi bi-envelope flex-shrink-0"></i>
+                    <div>
+                        <h3>Email:</h3>
+                        <p>sixsigmasolutionsltd@gmail.com</p>
+                    </div>
+                </div><!-- End Info Item -->
+
+                <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                    <i class="bi bi-telephone flex-shrink-0"></i>
+                    <div>
+                        <h3>Call</h3>
+                        <p>+237 694 78 65 59</p>
+                    </div>
+                </div><!-- End Info Item -->
+
+            </div>
+
+            <div class="col-lg-7">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success">
+                    <strong>{{ message }}</strong>
+                </div>
+                {% endfor %}
+                {% endif %}
+                <form method="post"  action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    <div class="row gy-4">
+                        <div class="col-md-6">
+                            <label>{{ form.nom.label }}</label>
+                            {{ form.nom }}
+                            {% if form.nom.errors %}
+                            <br><span style="color:red;">{{ form.nom.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 ">
+                            <label>{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <br><span style="color:red;">{{ form.email.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>{{ form.objet.label }}</label>
+                            {{ form.objet }}
+                            {% if form.objet.errors %}
+                            <br><span style="color:red;">{{ form.objet.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>{{ form.description.label }}</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <br><span style="color:red;">{{ form.description.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary">Envoyer</button>
+                        </div>
+
+                    </div>
+                </form>
+            </div><!-- End Contact Form -->
+                </div>
+            </div>
+            <div class="col-md-2"></div>
+
+        </div>
+
+    </div>
+
+</section><!-- /Contact Section -->
+
+<!-- Team Section -->
+<section id="team" class="team section light-background">
+    <div class="container-fluid">
+        <div class="row gy-4">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                <center>
+                    <div class="team-member align-items-start ">
+                        <div class="pic"><img src="{% static 'img/team/team-1.jpg' %}" class="img-fluid" alt="">
+                        </div>
+                        <div class="member-info">
+                            <h4>Walter White</h4>
+                            <span>Freelancer</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                            <p> “Six Sigma m’a aidé à améliorer mes compétences en communication et en
+                                résolution de problèmes.”</p>
+                        </div>
+                    </div>
+                </center>
+            </div><!-- End Team Member -->
+        </div>
+    </div>
+</section><!-- /Team Section -->
+
+<!-- Faq Section -->
+<section id="faq" class="faq section light-background">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>QUESTIONS FRÉQUEMMENT POSÉES</h2>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="faq-container">
+
+                    <div class="faq-item faq-active">
+                        <h3>Y a-t-il des prérequis pour suivre une formation chez Six Sigma ?</h3>
+                        <div class="faq-content">
+                            <p>Non, toutes nos formations sont ouvertes à tous niveaux.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-down"></i>
+                    </div><!-- End Faq item-->
+
+                    <div class="faq-item">
+                        <h3>Vais-je recevoir une copie numérique du certificat ?</h3>
+                        <div class="faq-content">
+                            <p>Oui, un certificat numérique est envoyé par email après validation.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-down"></i>
+                    </div><!-- End Faq item-->
+
+                    <div class="faq-item">
+                        <h3>Oui, un certificat numérique est envoyé par email après validation.</h3>
+                        <div class="faq-content">
+                            <p>Elle se déroule en ligne avec des sessions interactives et supports PDF.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-down"></i>
+                    </div><!-- End Faq item-->
+
+                    <div class="faq-item">
+                        <h3>Comment payer les frais d’inscription à un cours ?</h3>
+                        <div class="faq-content">
+                            <p>Par Mobile Money, virement bancaire ou espèces en agence.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-down"></i>
+                    </div><!-- End Faq item-->
+
+                    <div class="faq-item">
+                        <h3>Combien de temps dure la formation ?</h3>
+                        <div class="faq-content">
+                            <p>La durée varie entre 2 semaines et 3 mois selon le cours.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-down"></i>
+                    </div><!-- End Faq item-->
+
+                </div>
+
+            </div><!-- End Faq Column-->
+            <div class="col-md-2"></div>
+        </div>
+
+    </div>
+
+</section><!-- /Faq Section -->
+
+{% endblock %}

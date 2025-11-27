@@ -1,0 +1,47 @@
+{% load static %}
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container position-relative d-flex align-items-center justify-content-between">
+
+    <a href="{% url 'index' %}" class="logo d-flex align-items-center me-auto me-xl-0">
+      <!-- Uncomment the line below if you also wish to use an image logo -->
+      <img src="{% static 'img/logo.png' %}" alt="" width="70px">
+      <!-- <h1 class="sitename">Anyar</h1> -->
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="{% url 'index' %}"
+            class="{% if request.resolver_match.url_name == 'index' %}btn btn-primary{% endif %}">>Acceuil</a></li>
+        <li><a href="{% url 'formation' %}"
+            class="{% if request.resolver_match.url_name == 'formation' %}btn btn-primary{% endif %}">>Formations</a>
+        </li>
+        <li><a href="{% url 'apropos' %}"
+            class="{% if request.resolver_match.url_name == 'apropos' %}btn btn-primary{% endif %}">>A propos</a></li>
+        <li><a href="{% url 'contact' %}"
+            class="{% if request.resolver_match.url_name == 'contact' %}btn btn-primary{% endif %}">>Contact</a></li>
+        <li><a href="{% url 'inscription' %}"
+            class="{% if request.resolver_match.url_name == 'inscription' %}btn btn-primary{% endif %}">>S'incrire</a>
+        </li>
+
+        
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'logout' %}"
+            class="">>Deconnexion</a>
+        </li>
+        {% else %}
+        <li><a href="{% url 'login' %}"
+            class="{% if request.resolver_match.url_name == 'login' %}btn btn-primary{% endif %}">>Connexion</a>
+        </li>
+        {% endif %}
+          
+
+        {% if user.is_staff %}
+        <li><a href="{% url 'dashboard' %}"
+            class="{% if request.resolver_match.url_name == 'dashboard' %}btn btn-primary{% endif %}">>Dashboard</a>
+        </li>
+        {% endif %}
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+  </div>
+</header>

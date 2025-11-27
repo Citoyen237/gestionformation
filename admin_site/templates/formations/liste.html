@@ -1,0 +1,104 @@
+{% extends 'app.html' %}
+
+{% block 'title' %}
+Formations
+{% endblock %}
+
+{% load static %}
+{% block 'hero' %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Formations</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Acceuil</a></li>
+                        <li class="breadcrumb-item active">Formations</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    {% endblock %}
+
+
+    {% block 'content' %}
+    <div class="container-fluid">
+        <!-- Main row -->
+        <div class="row">
+            <!-- Left col -->
+            <div class="col-md-12">
+                <!-- TABLE: LATEST ORDERS -->
+                <div class="card">
+                    <div class="card-header">
+                        <div> <a href="{% url 'formations_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter une formation</a>
+                        </div> 
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                          {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-success">
+                            <strong>{{ message }}</strong>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        <table id="example1" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Description</th>
+                                    <th>Image</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for formation in formations %}
+                                <tr>
+                                    <td>{{formation.titre}}</td>
+                                    <td>{{formation.description}}</td>
+                                    <td><img src="{{ formation.image.url }}" alt="Image" style="max-width:100px;"></td>
+                                    <td>
+                                        <a href="{% url 'formations_update' formation.id%}" class="btn btn-primary"><i class="fas fa-pen"></i></a>
+                                        <a href="{% url 'formations_delete' formation.id %}" class="btn btn-danger"><i class="fas fa-trash"></i></a>
+
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div><!--/. container-fluid -->
+    {% endblock %}
+
+
+    {% block 'script' %}
+    <script src="{% static 'back/plugins/datatables/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-responsive/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-responsive/js/responsive.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/jszip/jszip.min.js' %}"></script>
+    <script src="{% static 'back/plugins/pdfmake/pdfmake.min.js' %}"></script>
+    <script src="{% static 'back/plugins/pdfmake/vfs_fonts.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.print.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.colVis.min.js' %}"></script>
+
+    {% endblock %}

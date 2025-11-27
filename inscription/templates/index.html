@@ -1,0 +1,177 @@
+
+{% extends 'base.html' %}
+{% block 'title' %}
+  acceuil
+{% endblock  %}
+{% load static %}
+{% block 'hero' %}
+  <section id="hero" class="hero section dark-background text-gray-800">
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 " data-aos="fade-up" data-aos-delay="100">
+                        <h2><span>Six Sigma Solution LTD,</h2>
+                        <p> spécialiste de la gestion de la chaîne d'approvisionnement, aide les entreprises de toutes
+                            tailles à
+                            identifier et à exploiter les gains de valeur. Nous nous engageons durablement à vous
+                            accompagner dans
+                            l'amélioration de vos performances.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+{% endblock  %}
+
+{% block 'content' %}
+     <section id="services" class="services section">
+            <div class="container">
+
+                <div class="row gy-4">
+
+                    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
+                        <div class="icon flex-shrink-0"><i class="bi bi-cart3"></i></div>
+                        <div>
+                            <h4 class="title">But</h4>
+                            <p class="description">Assister les GE, PME/PMI et TPE dans l'optimisation de leur chaîne
+                                d'approvisionnement et l'amélioration de leurs performances opérationnelles.</p>
+                            <a href="#" class="readmore stretched-link"><span>lire plus</span><i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- End Service Item -->
+
+                    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                        <div class="icon flex-shrink-0"><i class="bi bi-cart"></i></div>
+                        <div>
+                            <h4 class="title">Domaines d'activités</h4>
+                            <p class="description">Cabinet spécialisé en supply chain, logistique et transport :
+                                formation, audit-étude, assistance-conseil</p>
+                            <a href="#" class="readmore stretched-link"><span>lire plus</span><i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div><!-- End Service Item -->
+
+                    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                        <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
+                        <div>
+                            <h4 class="title">Innovations du projet</h4>
+                            <p class="description">Obtention de certificats professionnels internationaux reconnus et
+                                accrédités par l'American National Standards Institute (ANSI).</p>
+                            <a href="#" class="readmore stretched-link"><span>lire plus</span><i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div><!-- End Service Item -->
+
+                </div>
+
+            </div>
+        </section><!-- /Services Section -->
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio section">
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>BIENVENUE CHEZ SIX SIGMA SOLUTIONS LTD</h2>
+            </div><!-- End Section Title -->
+            <div class="container">
+                <div class="row" data-aos="fade-up">
+                    <div class="col-md-6">
+                        <img src="{% static 'img/image1.png' %}" alt="" width="60%">
+                    </div>
+                    <div class="col-md-6">
+                        <h4><b>Six Sigma Solution LTD:</b></h4>
+                        <p><i>votre partenaire de confiance pour une chaîne
+                                d'approvisionnement performante.</i></p>
+                        <p>
+                            Dans un monde de plus en plus compétitif, les entreprises doivent optimiser leur chaîne
+                            d'approvisionnement pour survivre. Elle comprend la production, la distribution, les
+                            fournisseurs et les clients.
+                        </p>
+                        <p>
+                            Nous aidons les entreprises à identifier et à exploiter les gisements de valeur de leur
+                            supply chain pour en améliorer la rentabilité.
+                            Nous proposons des programmes de formation, d’accompagnement et d’évaluation pour renforcer
+                            les compétences professionnelles et booster la performance des organisations.</p>
+                    </div>
+                    <div class="row m-4" data-aos="fade-up">
+                        <div class="col-md-6">
+                            <p>Le cabinet Six Sigma offre un ensemble de programme d’accompagnement, de formation et
+                                d’evaluation qui permet aux professionnels de développer leurs compétences dans le but
+                                d’ameliorer la performance de leurs entreprises. </p>
+                            <h6><b>Le cabinet Six Sigma Solutions LTD propose des formations pour l’obtention de
+                                    differentes certifications, notamment : </b></h6>
+
+                            <p>
+                            <ul class="cert-list ps-3">
+                                <li><strong>CISCOM</strong> — Certified in Supply Chain and Operations Management</li>
+                                <li><strong>CSCF</strong> — Certificate in Supply Chain Fundamentals</li>
+                                <li><strong>CSTL</strong> — Certificate in Shipping Transportation and Logistics</li>
+                                <li><strong>CPCM</strong> — Certificate in Procurement and Contract Management</li>
+                                <li><strong>CFPM</strong> — Certificate in Fundamentals of Project Management</li>
+                                <li><strong>CIFA</strong> — Certificate in Finance and Accounting</li>
+                            </ul>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="{% static 'img/image2.png' %}" alt="" width="60%">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section><!-- /Portfolio Section -->
+
+        <!-- Team Section -->
+        <section id="team" class="team section light-background">
+            <div class="container-fluid">
+                <div class="row gy-4" >
+                    <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                        <center>
+                            <div class="team-member align-items-start ">
+                                <div class="pic"><img src="{% static 'img/team/team-1.jpg' %}" class="img-fluid" alt="">
+                                </div>
+                                <div class="member-info">
+                                    <h4>Walter White</h4>
+                                    <span>Freelancer</span>
+                                    <span class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </span>
+                                    <p> “Six Sigma m’a aidé à améliorer mes compétences en communication et en
+                                        résolution de problèmes.”</p>
+                                </div>
+                            </div>
+                        </center>
+                    </div><!-- End Team Member -->
+                </div>
+            </div>
+        </section><!-- /Team Section -->
+
+        <div class="container partner" data-aos="fade-up">
+            <div class="row">
+                <div class="col-md-2"></div>
+                <div class="col-md-5">
+                    <img src="{% static 'img/Mr_Fokouh.jpeg' %}" alt="">
+                </div>
+                <div class="col-md-5" style="text-align: left;">
+                    <h4><b>M. FOKOUH Charles Pepin</b></h4>
+                    <p>Promoteur, Gérant et Instructeur au sein du cabinet Six Sigma. Titulaire d’une certification
+                        CISCOM et d’un MBA en Supply Chain Management.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="partners" data-aos="fade-up">
+            <h4>NOS PARTENAIRES</h4>
+            <img src="{% static 'img/ACAB.jpg' %}" alt="Logo d'Africa Consulting Assistance Bureau" />
+            <img src="{% static 'img/Brasi-PAC.png' %}" alt="Logo de Brasi-PAC" />
+            <img src="{% static 'img/logo-brasi.png' %}" alt="Logo de BRASI" />
+        </section>
+{% endblock  %}

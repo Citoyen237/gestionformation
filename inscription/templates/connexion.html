@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block 'title' %}
+Connexion
+{% endblock %}
+{% load static %}
+{% block 'hero' %}
+<section id="hero" class="hero section dark-background text-gray-800">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 " data-aos="fade-up" data-aos-delay="100">
+                <h2><span>Connexion</h2>
+                <p>Créez un compte pour accéder à nos cours
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block 'content' %}
+<div class="breadcrumb-section">
+    <div class="container">
+        <span><a href="#">Accueil</a> / Connexion</span>
+    </div>
+</div>
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Connexion</h2>
+    </div><!-- End Section Title -->
+    <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="col-lg-6">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success">
+                    <strong>{{ message }}</strong>
+                </div>
+                {% endfor %}
+                {% endif %}
+                <form method="post" data-aos="fade-up" data-aos-delay="500">
+                    {% csrf_token %}
+                    <div class="row gy-4">
+
+                        <div class="col-md-12">
+                            <label>{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <br><span style="color:red;">{{ form.email.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>{{ form.password.label }}</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                            <br><span style="color:red;">{{ form.password.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary">Connexion</button>
+                            <br>
+                            <small>Vous n'avez pas de compte ? <a href="{% url 'inscription' %}">S'inscrire</a></small>
+                        </div>
+
+                    </div>
+                </form>
+            </div><!-- End Contact Form -->
+            <div class="col-lg-3"></div>
+        </div>
+
+    </div>
+
+</section><!-- /Contact Section -->
+
+{% endblock %}

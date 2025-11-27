@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block 'title' %}
+nos formation
+{% endblock %}
+{% load static %}
+{% block 'hero' %}
+<section id="hero" class="hero section dark-background text-gray-800">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 " data-aos="fade-up" data-aos-delay="100">
+                <h2><span>Formations</h2>
+                <p>Six Sigma Solutions LTD propose une large gamme de cours certifiés par BRASI Empowering Education..
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block 'content' %}
+<div class="breadcrumb-section">
+    <div class="container">
+        <span><a href="#">Accueil</a> / Certificat</span>
+    </div>
+</div>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio section">
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>TOUTES LES FORMATIONS</h2>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success">
+            <strong>{{ message }}</strong>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div><!-- End Section Title -->
+    <div class="container">
+        <div class="row" data-aos="fade-up">
+            <!-- Formation 1 -->
+            {% for formation in formations %}
+            <div class="col-md-4">
+                <div class="card mt-1">
+                    <a href="{% url 'cours_forma' formation.id %}">
+                    <img src="{{formation.image.url}}" class="card-img-top" alt="{{formation.titre}}">
+                    </a>
+                    <div class="card-body">
+                        <h5><b><a href="{% url 'cours_forma' formation.id %}">{{formation.titre}}</a></b></h5>
+                        <p class="card-text">{{formation.description}}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section><!-- /Portfolio Section -->
+{% endblock %}

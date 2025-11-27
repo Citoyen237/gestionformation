@@ -1,0 +1,109 @@
+{% extends 'app.html' %}
+
+{% block 'title' %}
+Messages
+{% endblock %}
+
+{% load static %}
+{% block 'hero' %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Messages</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Acceuil</a></li>
+                        <li class="breadcrumb-item active">Messages</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    {% endblock %}
+
+
+    {% block 'content' %}
+    <div class="container-fluid">
+        <!-- Main row -->
+        <div class="row">
+            <!-- Left col -->
+            <div class="col-md-12">
+                <!-- TABLE: LATEST ORDERS -->
+                <div class="card">
+                    <div class="card-header d-flex">
+                        <h3 class="card-title">Liste des messages</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table id="example1" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Noms</th>
+                                    <th>L'objet</th>
+                                    <th></th
+                                    <th>Statut</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                {% for message in messages %}
+                                <tr>
+                                    <td>{{message.created_at}}</td>
+                                    <td>{{message.nom}}
+                                    </td>
+                                    <td>{{message.objet}}</td>
+                                    <td>
+
+                                        {% if message.is_Read %}
+                                        <span class="badge badge-success">lu</span>
+                                        {% else %}
+                                        <span class="badge badge-secondary">non lu</span>
+                                        {% endif %}
+
+
+                                    </td>
+                                    <td>
+                                        <a href="" data-bs-toggle="tooltip" data-bs-placement="top" title="debloquer"
+                                            class='btn btn-info'><i class="fas fa-eye"></i></a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div><!--/. container-fluid -->
+    {% endblock %}
+
+
+    {% block 'script' %}
+    <script src="{% static 'back/plugins/datatables/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-responsive/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-responsive/js/responsive.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'back/plugins/jszip/jszip.min.js' %}"></script>
+    <script src="{% static 'back/plugins/pdfmake/pdfmake.min.js' %}"></script>
+    <script src="{% static 'back/plugins/pdfmake/vfs_fonts.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.print.min.js' %}"></script>
+    <script src="{% static 'back/plugins/datatables-buttons/js/buttons.colVis.min.js' %}"></script>
+    {% endblock %}

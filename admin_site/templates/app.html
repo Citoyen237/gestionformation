@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+  {% block 'title' %}
+    
+  {% endblock  %}
+    </title>
+    <link href="{% static 'img/logo.png' %}" rel="icon">
+    <link href="{% static 'img/logo.png'%}" rel="apple-touch-icon">
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="{% static 'back/plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href="{% static 'back/plugins/overlayScrollbars/css/OverlayScrollbars.min.css' %}">
+
+  <!-- DataTables -->
+  <link rel="stylesheet" href="{% static 'back/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css' %}">
+  <link rel="stylesheet" href="{% static 'back/plugins/datatables-responsive/css/responsive.bootstrap4.min.css' %}">
+  <link rel="stylesheet" href="{% static 'back/plugins/datatables-buttons/css/buttons.bootstrap4.min.css' %}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'back/dist/css/adminlte.min.css '%}">
+</head>
+
+<body class="hold-transition dark-mode sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
+  <div class="wrapper">
+    <!-- Navbar -->
+     {% include "includes/navbar.html" %}
+    <!-- /.navbar -->
+
+    <!-- Main Sidebar Container -->
+    {% include "includes/sidebar.html" %}
+
+    
+    {% block 'hero' %}
+      
+    {% endblock  %}
+      
+
+      <!-- Main content -->
+      <section class="content">
+       {% block 'content' %}
+         
+       {% endblock  %}
+      </section>
+      <!-- /.content -->
+    </div>
+    <!-- /.content-wrapper -->
+
+    <!-- Control Sidebar -->
+    <aside class="control-sidebar control-sidebar-dark">
+      <!-- Control sidebar content goes here -->
+    </aside>
+    <!-- /.control-sidebar -->
+
+    <!-- Main Footer -->
+    <footer class="main-footer">
+              <p>© <span>Copyright</span> <strong class="px-1 sitename text-primary">2023</strong> <span>Six Sigma Solution LTD</span></p>
+
+    </footer>
+  </div>
+  <!-- ./wrapper -->
+
+  <!-- REQUIRED SCRIPTS -->
+  <!-- jQuery -->
+  <script src="{% static 'back/plugins/jquery/jquery.min.js '%}"></script>
+  <!-- Bootstrap -->
+  <script src="{% static 'back/plugins/bootstrap/js/bootstrap.bundle.min.js '%}"></script>
+  <!-- overlayScrollbars -->
+  <script src="{% static 'back/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js '%}"></script>
+  <!-- AdminLTE App -->
+  <script src="{% static 'back/dist/js/adminlte.js '%}"></script>
+
+  <!-- PAGE PLUGINS -->
+{% block 'script' %}
+  
+{% endblock  %}
+  
+  <!-- jQuery Mapael -->
+  <script src="{% static 'back/plugins/jquery-mousewheel/jquery.mousewheel.js '%}"></script>
+  <script src="{% static 'back/plugins/raphael/raphael.min.js '%}"></script>
+  <script src="{% static 'back/plugins/jquery-mapael/jquery.mapael.min.js '%}"></script>
+  <script src="{% static 'back/plugins/jquery-mapael/maps/usa_states.min.js '%}"></script>
+  <!-- ChartJS -->
+  <script src="{% static 'back/plugins/chart.js '%}/Chart.min.js '%}"></script>
+
+  <!-- AdminLTE for demo purposes -->
+  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+  <script src="{% static 'back/dist/js/pages/dashboard2.js '%}"></script>
+
+</body>
+
+</html>
